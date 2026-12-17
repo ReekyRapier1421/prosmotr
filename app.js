@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s)
 const form=$('#entry'),editor=$('#editor'),dataDialog=$('#data'),list=$('#list')
-const statuses=['Все',...Array.from(form.elements.status.options,o=>o.value)]
+const statuses=Array.from(form.elements.status.options,o=>o.value)
 const fields=['title','kind','status','progress','next','release','notes','source','checked']
 const key='prosmotr.v1'
-let items=JSON.parse(localStorage.getItem(key)||'[]'),filter='Все',editing=null
+let items=JSON.parse(localStorage.getItem(key)||'[]'),filter=statuses[0],editing=null
 function save(rows){
   try{localStorage.setItem(key,JSON.stringify(rows))}
   catch{alert('Не удалось сохранить список. Проверьте доступ к хранилищу браузера.');return false}
@@ -22,14 +22,14 @@ function render(){
   nav.replaceChildren()
   for(const status of statuses){
     const button=element(nav,'button',status)
-    element(button,'span',items.filter(i=>status==='Все'||i.status===status).length)
+    element(button,'span',items.filter(i=>i.status===status).length)
     button.setAttribute('aria-pressed',status===filter)
     button.onclick=()=>{filter=status;render()}
   }
   list.replaceChildren()
   const query=$('#search').value.trim().toLowerCase()
   for(const item of items){
-    if((filter!=='Все'&&filter!==item.status)||!item.title.toLowerCase().includes(query))continue
+    if(filter!==item.status||!item.title.toLowerCase().includes(query))continue
     const card=element(list,'article','')
     const row=element(card,'div','')
     row.className='row'
@@ -64,7 +64,7 @@ function openEditor(item){
   $('#editor h2').textContent=item?'Изменить запись':'Добавить в список'
   $('#remove').hidden=!item
   if(item)for(const field of fields)form.elements[field].value=item[field]
-  else form.elements.status.value=filter==='Все'?'Хочу посмотреть':filter
+  else form.elements.status.value=filter
   editor.showModal()
 }
 $('#add').onclick=()=>openEditor()
@@ -75,7 +75,7 @@ form.onsubmit=e=>{
   const item={id:editing||crypto.randomUUID()}
   for(const field of fields)item[field]=form.elements[field].value.trim()
   const rows=editing?items.map(i=>i.id===editing?item:i):[item,...items]
-  if(filter!=='Все')filter=item.status
+  filter=item.status
   $('#search').value=''
   if(save(rows))editor.close()
 }
@@ -91,13 +91,16 @@ $('#download').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 $('#upload').onclick=()=>$('#file').click()
+function migrate(item){
+  return item?.status==='Смотрю'?{...item,status:statuses[0]}:item
+}
 function merge(rows){
   if(!Array.isArray(rows)||!rows.length)throw Error()
   const map=new Map(items.map(i=>[i.id,i])),seen=new Set()
-  for(const row of rows){
+  for(const row of rows.map(migrate)){
     if(!row||typeof row.id!=='string'||!row.id||seen.has(row.id)||
       fields.some(k=>typeof row[k]!=='string')||!row.title.trim()||
-      !statuses.slice(1).includes(row.status)||!['Фильм','Сериал'].includes(row.kind)||
+      !statuses.includes(row.status)||!['Фильм','Сериал'].includes(row.kind)||
       (row.source&&!['https:','http:'].includes(new URL(row.source).protocol)))throw Error()
     seen.add(row.id)
     map.set(row.id,Object.fromEntries(['id',...fields].map(k=>[k,row[k]])))
@@ -112,9 +115,12 @@ $('#file').onchange=async e=>{
     const rows=JSON.parse(await file.text()),merged=merge(rows)
     const added=merged.length-items.length
     if(!confirm('Новых записей: '+added+'. Перезаписать существующих: '+(rows.length-added)+'?'))return
-    filter='Все'
+    filter=migrate(rows[0]).status
     $('#search').value=''
     if(save(merged))dataDialog.close()
   }catch{$('#result').textContent='Проверьте файл. Нужен непустой список в формате JSON с сайта «Просмотр».'}
 }
-render()
+if(items.some(item=>item.status==='Смотрю')){
+  items=items.map(migrate)
+  if(!save(items))render()
+}else render()
