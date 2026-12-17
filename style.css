@@ -25,3 +25,7 @@ label>*{font-size:16px;font-weight:400;width:100%}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair label{margin:3px 0}
 form>.row:last-child{margin-top:20px}#remove{border:none;padding:6px}
 @media(max-width:700px){header{height:70px}strong{font-size:21px}.hero{background-size:100% 100%,auto 100%,auto;background-position:center,65% center,center;padding:30px 6%}.hero h1{text-shadow:0 2px 10px #211e20}.tools{margin:18px 0}nav{display:grid;grid-template-columns:1fr 1fr;width:100%}nav button{font-size:13px;padding:10px 2px}#search{width:100%}.pair{grid-template-columns:1fr;gap:5px}dialog{padding:16px}}
+
+.finish{display:flex;align-items:center;gap:10px;cursor:pointer;margin:18px 0}
+.finish input{width:18px;height:18px;flex:none;margin:0;accent-color:#b51e2d}
+article .finished{background:#b51e2d;color:white;border-radius:4px;padding:7px 12px;font-size:14px}

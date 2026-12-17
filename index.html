@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Просмотр • Мой список</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <body>
 <header><strong>Просмотр</strong><button id="backup">Мои данные ↗</button></header>
 <main>
@@ -19,6 +19,7 @@
 <label>Название<input name="title" required pattern=".*\S.*" placeholder="Фильм или сериал" autofocus></label>
 <div class="pair"><label>Тип<select name="kind"><option>Сериал</option><option>Фильм</option></select></label>
 <label>Статус<select name="status"><option>Хочу посмотреть</option><option>Жду продолжения</option></select></label></div>
+<label class="finish"><input type="checkbox" name="finished"> Закончено — продолжения не планируется</label>
 <label>Где остановился<input name="progress" placeholder="Например, сезон 2, серия 5 или 01:12:30"></label>
 <div class="pair"><label>Чего жду<input name="next" placeholder="Сезон 3, часть 2…"></label>
 <label>Когда выйдет<input name="release" placeholder="Осень 2027 или дата"></label></div>
@@ -34,5 +35,5 @@
 <p>Загрузите полученный файл сюда. Записи с тем же идентификатором обновятся, остальные останутся в списке.</p>
 <button id="upload">Загрузить список</button><input hidden type="file" id="file" accept=".json">
 <p role="status" id="result"></p></dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body></html>

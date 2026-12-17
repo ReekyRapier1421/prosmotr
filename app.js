@@ -33,11 +33,12 @@ function render(){
     const card=element(list,'article','')
     const row=element(card,'div','')
     row.className='row'
-    element(row,'b',item.status)
+    if(item.finished)element(row,'b','Закончено').className='finished'
+    else element(row,'b',item.status)
     element(row,'button','Изменить').onclick=()=>openEditor(item)
     element(card,'h2',item.title)
     element(card,'p',[item.kind,item.progress].filter(Boolean).join(' · '))
-    if(item.next||item.release||item.status==='Жду продолжения'){
+    if(!item.finished&&(item.next||item.release||item.status==='Жду продолжения')){
       element(card,'b',(item.next||'Премьера')+' — '+(item.release||'дата неизвестна'))
     }
     if(item.notes)element(card,'p',item.notes)
@@ -60,6 +61,7 @@ function render(){
 }
 function openEditor(item){
   form.reset()
+  form.elements.finished.checked=item?.finished===true
   editing=item?.id
   $('#editor h2').textContent=item?'Изменить запись':'Добавить в список'
   $('#remove').hidden=!item
@@ -72,7 +74,7 @@ $('#search').oninput=render
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 form.onsubmit=e=>{
   e.preventDefault()
-  const item={id:editing||crypto.randomUUID()}
+  const item={id:editing||crypto.randomUUID(),finished:form.elements.finished.checked}
   for(const field of fields)item[field]=form.elements[field].value.trim()
   const rows=editing?items.map(i=>i.id===editing?item:i):[item,...items]
   filter=item.status
@@ -103,7 +105,7 @@ function merge(rows){
       !statuses.includes(row.status)||!['Фильм','Сериал'].includes(row.kind)||
       (row.source&&!['https:','http:'].includes(new URL(row.source).protocol)))throw Error()
     seen.add(row.id)
-    map.set(row.id,Object.fromEntries(['id',...fields].map(k=>[k,row[k]])))
+    map.set(row.id,{...Object.fromEntries(['id',...fields].map(k=>[k,row[k]])),finished:row.finished===true})
   }
   return [...map.values()]
 }
