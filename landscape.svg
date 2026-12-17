@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffad54"/><stop offset=".58" stop-color="#fa4824"/><stop offset="1" stop-color="#680e19"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<circle cx="850" cy="370" r="273" fill="url(#sun)"/>
+<path fill="#61151c" d="M470 520L748 414 805 439 1010 351 1200 454V800H0Z"/>
+<path fill="#300f18" d="M0 602L640 464 924 539 1200 390V800H0Z"/>
+<path fill="#0c0a0e" d="M0 442Q420 420 815 581L1200 512V800H0Z"/>
+<path fill="#ed633d" d="M835 577Q1090 597 920 636T1200 760Q634 675 893 631T835 577"/>
+<path filter="url(#grain)" opacity=".15" d="M0 0H1200V800H0Z"/>
+</svg>
