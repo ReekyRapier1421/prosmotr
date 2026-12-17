@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Просмотр — скоро премьера</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100e10;color:#fff4db;font:600 13px Arial,sans-serif}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:5vmin 6vw;position:relative;overflow:hidden;isolation:isolate}
+header,footer{display:flex;align-items:center;justify-content:space-between;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(10px,1vw,15px)}
+b{font-size:1.35em}
+b:before{content:"";display:inline-block;border:0.48em solid transparent;border-left:0.8em solid #ff643d;vertical-align:-.05em}
+svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+h1{font:italic 400 clamp(58px,13vw,240px)/.86 Georgia,serif;letter-spacing:-.07em;margin:0 0 .28em}
+p{font:400 clamp(16px,1.55vw,26px)/1.45 Arial;max-width:19em;margin:0}
+footer{border-top:1px solid #fff4db66;padding-top:1.5em}
+@media(max-aspect-ratio:4/5){svg{transform:translate(5%,-21%) scale(.87)}section{margin-top:42vh}h1{font-size:17vw}}
+</style>
+<main>
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffad54"/><stop offset=".58" stop-color="#fa4824"/><stop offset="1" stop-color="#680e19"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<circle cx="850" cy="370" r="273" fill="url(#sun)"/>
+<path fill="#61151c" d="M470 520L748 414 805 439 1010 351 1200 454V800H0Z"/>
+<path fill="#300f18" d="M0 602L640 464 924 539 1200 390V800H0Z"/>
+<path fill="#0c0a0e" d="M0 442Q420 420 815 581L1200 512V800H0Z"/>
+<path fill="#ed633d" d="M835 577Q1090 597 920 636T1200 760Q634 675 893 631T835 577"/>
+<path filter="url(#grain)" opacity=".15" d="M0 0H1200V800H0Z"/>
+</svg>
+<header><b>Просмотр</b><span>Кино / Сериалы</span></header>
+<section><h1>Скоро<br>премьера</h1><p>Готовим первую страницу проекта. Загляните чуть позже.</p></section>
+<footer><span>Кадр 01</span><span>00:00:01</span></footer>
+</main>
+</html>
