@@ -17,6 +17,29 @@ function element(parent,tag,value){
   parent.append(node)
   return node
 }
+const months=['январ','феврал','март','апрел','мая','июн','июл','август','сентябр','октябр','ноябр','декабр']
+function releaseOrder(value){
+  const text=value.toLowerCase().replace(/май/g,'мая')
+  const year=text.match(/(?:19|20)\d{2}/)
+  if(!year)return Infinity
+  const base=Number(year[0])*10000
+  const iso=text.match(/\d{4}-(\d{1,2})-(\d{1,2})/)
+  if(iso)return base+Number(iso[1])*100+Number(iso[2])
+  const numeric=text.match(/(\d{1,2})[./-](\d{1,2})[./-]\d{4}/)
+  if(numeric)return base+Number(numeric[2])*100+Number(numeric[1])
+  const month=months.findIndex(name=>text.includes(name))
+  if(month>=0){
+    const before=text.slice(0,text.indexOf(months[month]))
+    const day=before.match(/(?:^|\D)(\d{1,2})\s*$/)
+    return base+(month+1)*100+(day?Number(day[1]):32)
+  }
+  // Неполные даты идут после точных дат соответствующего периода.
+  const periods=[[/хэллоуин/,1031],[/начал|первый квартал|1 квартал/,332],
+    [/весн/,532],[/первая половина|первое полугодие|2 квартал/,632],
+    [/середин|летом|лето/,832],[/3 квартал/,932],[/осен/,1132],
+    [/вторая половина|второе полугодие|конец|конц|зим|4 квартал/,1232]]
+  return base+(periods.find(([pattern])=>pattern.test(text))?.[1]??1300)
+}
 function render(){
   const nav=$('nav')
   nav.replaceChildren()
@@ -28,8 +51,9 @@ function render(){
   }
   list.replaceChildren()
   const query=$('#search').value.trim().toLowerCase()
-  for(const item of items){
-    if(filter!==item.status||!item.title.toLowerCase().includes(query))continue
+  const visible=items.filter(item=>filter===item.status&&item.title.toLowerCase().includes(query))
+  if(filter==='Жду продолжения')visible.sort((a,b)=>releaseOrder(a.release)-releaseOrder(b.release))
+  for(const item of visible){
     const card=element(list,'article','')
     const row=element(card,'div','')
     row.className='row'
